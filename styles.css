@@ -246,11 +246,17 @@ h1, h2, h3, h4 { color: var(--ink); font-weight: 700; line-height: 1.25; margin:
 
 .contact {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1fr 1fr;
   gap: 32px;
 }
 .contact h3 { font-size: 16px; letter-spacing: 0.12em; margin-bottom: 8px; }
 .contact p { margin: 0; }
+.qr {
+  width: 132px;
+  height: 132px;
+  margin-top: 12px;
+  background: #fff;
+}
 
 .footer {
   width: min(1120px, calc(100% - 48px));
@@ -370,6 +376,7 @@ h1, h2, h3, h4 { color: var(--ink); font-weight: 700; line-height: 1.25; margin:
   .about-block { grid-template-columns: 120px 1fr; gap: 20px; }
   .portrait { width: 120px; height: 160px; }
   .cv { grid-template-columns: 1fr; gap: 24px; margin-top: 28px; }
+  .contact { grid-template-columns: 1fr 1fr 1fr; }
   h2, h3, .section-title { break-after: avoid; break-inside: avoid; }
   #about { break-after: auto; padding-bottom: 8px; }
   #work { break-before: auto; }
