@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>亚特兰大与济南 · Yi Tai</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="logo" href="index.html">YI TAI</a>
+      <button class="menu-btn" type="button">菜单</button>
+      <nav class="nav-panel">
+        <a href="index.html#about">简介</a>
+        <a href="index.html#work">项目精选</a>
+        <a href="index.html#writing">文稿</a>
+        <a href="index.html#contact">联系</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="wrap">
+      <a class="back" href="index.html#work">返回项目精选</a>
+      <h1>亚特兰大与济南：轻量交通模型能支持哪些决定</h1>
+      <p>未发表研究 · 本人主导 · 计算工具为 lingbo 0.3.0</p>
+    </div>
+  </section>
+
+  <article class="page-body">
+    <div class="meta-row">
+      <span class="pill">Python</span>
+      <span class="pill">交通分配</span>
+      <span class="pill">情景比较</span>
+      <span class="pill">模型检验</span>
+    </div>
+    <p>很多城市没有完整的区域出行模型，但仍要在几天内比较封路、施工或设施方案。这项研究问的是：数据不足、行为参数没法校准时，规划者怎么知道模型的哪些结论能用。</p>
+    <p>做法是用一个行为参数，把重力分布和随机用户均衡放在一起算，并在一组参数取值下重复计算。不随参数变的决定可以先做；随参数变的决定，先去计数。主结果使用 β = 0.14，并做出入口配对。</p>
+
+    <h2>亚特兰大基年</h2>
+    <p>研究区是 I-285 以内。需求输入来自区域活动模型，是估计值。检验用的是 2019 年路段计数。1,508 条有计数路段上，主结果 R² 为 0.93，百分比均方根误差为 35%。同一地区活动模型的 R² 为 0.96。活动模型输出是参照，不是实测。</p>
+    <figure>
+      <img src="images/atlanta_area.png" alt="亚特兰大研究区">
+      <figcaption>亚特兰大 I-285 以内的研究区和路网。橙色为 2017 年 I-85 封闭段。</figcaption>
+    </figure>
+    <figure>
+      <img src="images/atlanta_scatter.png" alt="模型流量与计数对照">
+      <figcaption>主结果下，模型日流量与 2019 年计数的对照。高速拟合更好，地面道路更散。</figcaption>
+    </figure>
+    <table class="facts">
+      <tr><th>对照</th><th>R²</th><th>说明</th></tr>
+      <tr><td>lingbo 主结果</td><td>0.93</td><td>β = 0.14，出入口配对，对照 2019 年计数</td></tr>
+      <tr><td>区域活动模型</td><td>0.96</td><td>模型参照，不是观测</td></tr>
+    </table>
+    <p>地面道路上，模型判为超载的主干路和次干路中约 80% 在计数里并未超载。路段流量数值不能直接用于车道设计或收费测算。走廊层面的瓶颈位置和排序，更适合用来筛选。</p>
+
+    <h2 id="i85">I-85 封闭</h2>
+    <p>2017 年 I-85 桥梁封闭提供了一次样本外检验。变化明确的 10 条走廊中，有 9 条与 INRIX 实测速度变化方向一致。路段流量增量与速度变化的秩相关为 −0.35：模型增量越大，实测车速降得越多。这项检验看的是压力转向哪里，不是转移了多少车。</p>
+    <figure>
+      <img src="images/i85.png" alt="I-85 封闭后的走廊变化">
+      <figcaption>封闭后各走廊的流量变化。右侧菱形是实测速度或报道给出的方向。</figcaption>
+    </figure>
+
+    <h2>济南</h2>
+    <p>济南补上亚特兰大缺少的一块：实测的卡口到卡口出行。2022 年 10 月 17 日全天，比较对象是 1,638 个非出入口卡口的流入量。起终点是第一次和最后一次被拍到的卡口，不是真实的出发地和目的地。济南没有道路中断，所以只做基年检验。</p>
+    <table class="facts">
+      <tr><th>分配前已知什么</th><th>R²</th><th>%RMSE</th><th>秩相关</th></tr>
+      <tr><td>重力流量拆到卡口</td><td>0.62</td><td>63%</td><td>0.81</td></tr>
+      <tr><td>实测卡口到卡口起讫点表</td><td>0.84</td><td>43%</td><td>0.92</td></tr>
+    </table>
+    <p>0.84 说明的是已知起讫点后的分配，不是重力模型自己的拟合。拆到卡口时用了各卡口实测的出发量和到达量，另一个城市未必有这些数据。两个城市的 R² 也不能直接互换：亚特兰大比的是路段日计数，济南比的是卡口流入量。</p>
+
+    <h2>怎么读这些结果</h2>
+    <p>各参数版本结论一致，只说明结论不依赖 β，并不等于更接近实测。亚特兰大的需求输入来自区域模型估计。路段流量数值、拥堵严重程度和转移幅度，都不能直接拿去做出入口设计。</p>
+    <p class="note">本稿尚未投稿。页面只保留已经完成的计算结果。</p>
+  </article>
+  <script src="site.js"></script>
+</body>
+</html>

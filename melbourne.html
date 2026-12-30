@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>墨尔本绿地可达性与房价 · Yi Tai</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="logo" href="index.html">YI TAI</a>
+      <button class="menu-btn" type="button">菜单</button>
+      <nav class="nav-panel">
+        <a href="index.html#about">简介</a>
+        <a href="index.html#work">项目精选</a>
+        <a href="index.html#writing">文稿</a>
+        <a href="index.html#contact">联系</a>
+      </nav>
+    </div>
+  </header>
+  <section class="page-hero">
+    <div class="wrap">
+      <a class="back" href="index.html#work">返回项目精选</a>
+      <h1>墨尔本：绿地可达性如何进入房地产价格</h1>
+      <p>合作报告 · 2025 年 7 月 9 日亚洲不动产学会国际会议</p>
+    </div>
+  </section>
+  <article class="page-body">
+    <div class="meta-row">
+      <span class="pill">步行网络</span>
+      <span class="pill">街景</span>
+      <span class="pill">特征价格</span>
+      <span class="pill">会议报告</span>
+    </div>
+    <p>这项合作报告问的是：绿地对价格的影响，是否只取决于直线距离。作者是 Thomas Chan、Yi Tai、Yanfu Bai。报告题目是 Measuring More Than Distance。价格用 CoStar 成交记录，交通量用维多利亚州政府数据，街景用 Google Street View。</p>
+    <p>除了到公园、其他绿地、CBD 和公交站点的最短步行路程，还计算了沿路的街道墙指数、15 分钟步行范围内的设施数量、用交通量近似的噪声，以及街景里的绿化比例。街道墙指数用来描述街道是否开敞。报告假定指数越小，街道越开敞，绿地的影响越容易传到价格上。</p>
+    <figure>
+      <img src="images/melbourne_map.png" alt="墨尔本研究区、建筑、站点和绿地">
+      <figcaption>墨尔本研究区。蓝点是 CBD，橙点是建筑，粉底是站点，绿色是不同类型的绿地。</figcaption>
+    </figure>
+    <figure>
+      <img src="images/melbourne_routes.png" alt="到公园、站点、CBD 和其他绿地的最近步行路线">
+      <figcaption>从建筑出发，到最近公园、站点、CBD 和其他绿地的步行路线。</figcaption>
+    </figure>
+    <figure>
+      <img src="images/melbourne_walk.png" alt="15 分钟步行范围">
+      <figcaption>15 分钟步行范围，用来统计范围内的公园、其他绿地和站点数量。</figcaption>
+    </figure>
+    <figure>
+      <img src="images/melbourne_gsv.png" alt="街景原图与绿化分割">
+      <figcaption>街景原图和绿化分割。绿色区域用来计算可见绿化比例。</figcaption>
+    </figure>
+    <h2>价格模型里看到的结果</h2>
+    <p>因变量是每平方英尺成交价。建模前用 Cook 距离去掉影响过大的观测。三类物业分开估计，并用向前、向后和双向逐步回归核对。</p>
+    <table class="facts">
+      <tr><th>物业类型</th><th>样本</th><th>R²</th><th>报告里较稳定的关系</th></tr>
+      <tr><td>酒店餐饮</td><td>367</td><td>0.628</td><td>到公园步行距离系数为正；货车流量为负；建筑星级为正</td></tr>
+      <tr><td>办公</td><td>127</td><td>0.665–0.677</td><td>到 CBD 距离为负；双向交通量为负</td></tr>
+      <tr><td>工业</td><td>259</td><td>0.696–0.751</td><td>向后回归里，公园街道墙指数和其他绿地数量为负</td></tr>
+    </table>
+    <p>酒店餐饮模型里，到公园的步行距离系数为正，和“离公园越近越贵”的简单说法不一致。办公模型里，离 CBD 更近、交通量更低的物业单价更高。工业模型的向后回归拟合最好，调整后 R² 为 0.717。</p>
+    <p>报告最后写：绿化感知的调节作用只得到部分证据，其余感官变量更多表现为直接相关。样本量和尚未纳入的感官变量，报告自己也列为还要继续检查的地方。</p>
+    <p class="note">这是会议报告，不是已发表论文。上面的数字都来自报告幻灯片，没有另外重跑模型。</p>
+  </article>
+  <script src="site.js"></script>
+</body>
+</html>

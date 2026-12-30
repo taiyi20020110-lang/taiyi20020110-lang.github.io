@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MARTA NextGen 可达性 · Yi Tai</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="logo" href="index.html">YI TAI</a>
+      <button class="menu-btn" type="button">菜单</button>
+      <nav class="nav-panel">
+        <a href="index.html#about">简介</a>
+        <a href="index.html#work">项目精选</a>
+        <a href="index.html#writing">文稿</a>
+        <a href="index.html#contact">联系</a>
+      </nav>
+    </div>
+  </header>
+  <section class="page-hero">
+    <div class="wrap">
+      <a class="back" href="index.html#work">返回项目精选</a>
+      <h1>MARTA NextGen：按时刻表，谁的岗位和医院可达性变了</h1>
+      <p>课程项目 · Yi Tai、Yihan Li、Agustin Cabrera Lopez · 2026 年秋季</p>
+    </div>
+  </section>
+  <article class="page-body">
+    <div class="meta-row">
+      <span class="pill">公共交通</span>
+      <span class="pill">可达性</span>
+      <span class="pill">公平</span>
+      <span class="pill">课程项目</span>
+    </div>
+    <p>这项课程项目比较 MARTA 两套工作日时刻表：2026 年 1 月 14 日和 10 月 14 日，都取中午 12:00 到 13:00。研究区是 Fulton、DeKalb、Clayton 三县。问题是：同一批起点、同一批岗位和医院，按新时刻表能走到的机会有没有变，以及变少的地方住着谁。</p>
+    <p>计算保持道路、人口加权起点和 2023 年岗位不变。出行是步行加公交。每个出发分钟都算一次，再取中位数。岗位或医院只有在中位行程时间短于阈值时才计入。主阈值是 45 分钟，60 分钟和 90 分钟用来检查结果是否只在一个阈值上成立。岗位和医院分开算。结果是每位居民能到达的机会，不是新增或减少了多少岗位。</p>
+    <figure>
+      <img src="images/marta_routes.png" alt="2026 年 1 月和 10 月的公交线路">
+      <figcaption>两套时刻表里的公交线路。图上只画公交，不画轨道。同一线路号也可能改走不同街道。</figcaption>
+    </figure>
+    <h2>平均可达岗位上升，但地图不是整片一起动</h2>
+    <p>45 分钟时，人口加权平均可达岗位从 31,478 升到 36,210，增加 4,732，约 15%。同时，1,581 个街区组的可达岗位下降，这些地方住着模型中 17.3% 的居民。60 分钟平均增加 13.1%，90 分钟增加 9.2%。阈值放宽后，百分比增幅变小，可达岗位的绝对水平更高。</p>
+    <figure>
+      <img src="images/marta_jobs.png" alt="45 分钟可达岗位变化">
+      <figcaption>45 分钟可达岗位的变化。红色是减少，蓝色是增加，灰色未纳入模型。黑框是 Fulton 普查 tract 006601。</figcaption>
+    </figure>
+    <figure>
+      <img src="images/marta_cutoffs.png" alt="不同时间阈值下的平均可达岗位">
+      <figcaption>45、60、90 分钟下，旧时刻表和新时刻表的人口加权平均可达岗位。</figcaption>
+    </figure>
+    <p>汇报里有一个局部例子。Fulton tract 006601 的第 2 街区组，人口 964。45 分钟可达岗位从 121,732 降到 7,309，下降 94%。同一地点在 60 分钟下降 41%，90 分钟下降 15%。一簇岗位可以一起跨过阈值，所以 45 分钟的损失最大，放宽阈值后损失变小。</p>
+    <h2>平均上升，不等于各组住进下降地区的机会相同</h2>
+    <p>低收入地区按三县家庭收入中位数的最低四分位划分。45 分钟时，全体居民平均可达岗位增加 15.0%，低收入地区居民增加 15.1%。但住在可达性下降街区组的比例，全体是 17.3%，低收入地区是 23.1%，高出 5.8 个百分点。少数族裔居民平均增加 14.8%，住进下降地区的比例是 17.7%。无车家庭平均增加 12.3%，住进下降地区的比例是 19.9%。这些分组有重叠。</p>
+    <figure>
+      <img src="images/marta_equity.png" alt="不同人群的可达岗位变化">
+      <figcaption>不同人群在 45、60、90 分钟下的加权平均可达岗位变化。无车家庭在三个阈值上的增量都更高，但这张图不表示他们住进下降地区的比例更低。</figcaption>
+    </figure>
+    <h2>医院可达性也上升，公交仍只覆盖驾车的一小部分</h2>
+    <p>医院点位在 200 米内合并后剩 81 处。45 分钟时，平均可达医院从 1.30 升到 1.64，约增加 26%；4.3% 的居民住在医院可达性下降的地方。60 分钟从 3.83 升到 4.55，90 分钟从 14.03 升到 15.37。</p>
+    <figure>
+      <img src="images/marta_hospitals.png" alt="45 分钟可达医院变化">
+      <figcaption>45 分钟可达医院数量的变化。这里计的是设施数，不是岗位数。</figcaption>
+    </figure>
+    <p>岗位的驾车对照用自由流速度，不代表中午拥堵时的开车时间。45 分钟公交可达岗位占自由流驾车可达岗位的比例，1 月是 2.5%，10 月是 2.8%。驾车能到达三县模型岗位的 88.5%，不是全部岗位。</p>
+    <p class="note">这是两套时刻表快照的比较，不是 2026 年 4 月 18 日开通当天的前后对照，也不能把全部差异归因于线网改革。结果不是客流，不是实际获得的岗位，也不是因果估计或 Title VI 判定。MARTA Reach、按需服务、票价和实测延误都没有进入模型。数字来自课程汇报，没有另外重跑。</p>
+  </article>
+  <script src="site.js"></script>
+</body>
+</html>

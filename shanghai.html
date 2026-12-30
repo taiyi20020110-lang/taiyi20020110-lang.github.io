@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>上海住房与租房 · Yi Tai</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="logo" href="index.html">YI TAI</a>
+      <button class="menu-btn" type="button">菜单</button>
+      <nav class="nav-panel">
+        <a href="index.html#about">简介</a>
+        <a href="index.html#work">项目精选</a>
+        <a href="index.html#writing">文稿</a>
+        <a href="index.html#contact">联系</a>
+      </nav>
+    </div>
+  </header>
+  <section class="page-hero">
+    <div class="wrap">
+      <a class="back" href="index.html#work">返回项目精选</a>
+      <h1>上海住房与租房：地点如何进入价格</h1>
+      <p>空间统计与机器学习 · 遗产租金部分为工作论文草稿</p>
+    </div>
+  </section>
+  <article class="page-body">
+    <div class="meta-row">
+      <span class="pill">GWR</span>
+      <span class="pill">XGBoost</span>
+      <span class="pill">SHAP</span>
+      <span class="pill">住房</span>
+    </div>
+    <h2>住房价格</h2>
+    <p>以上海 2022 年住房价格为对象，先用地理加权回归看绿地、道路、空气污染和人口密度的局部关系，再用 XGBoost 和 SHAP 看非线性贡献。样本是外环以内、有街景感知评分的 819 个网格。这个项目用来说明：平均效应和局部效应不是一回事，规划要素的作用会随地点变化。</p>
+    <figure>
+      <img src="images/shanghai_shap.png" alt="SHAP 图">
+      <figcaption>各变量对模型房价判断的贡献。图中同时放入了原始变量和地理加权回归得到的局部系数。</figcaption>
+    </figure>
+    <h2>租房与遗产邻近</h2>
+    <p>另一份工作论文草稿用上海租房挂牌数据，把文物保护单位和优秀历史建筑匹配到房源。控制房屋特征、地铁、建成环境和区县之后，用回归和倾向得分匹配看遗产邻近是否仍有租金溢价。主样本 28,336 条。</p>
+    <p>草稿中的结果是：距遗产 500 米内的挂牌租金，回归估计约高 12%；匹配后的平均处理效应约 18%。后者比较的是已经在 500 米内的房源和条件相近但不在圈内的房源。它并不表示全市任意一套房子搬过去都会涨这么多。</p>
+    <p class="note">租金部分仍是草稿，尚未发表。</p>
+  </article>
+  <script src="site.js"></script>
+</body>
+</html>

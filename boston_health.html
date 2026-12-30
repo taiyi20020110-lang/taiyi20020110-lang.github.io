@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>波士顿步行医疗可达性 · Yi Tai</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="logo" href="index.html">YI TAI</a>
+      <button class="menu-btn" type="button">菜单</button>
+      <nav class="nav-panel">
+        <a href="index.html#about">简介</a>
+        <a href="index.html#work">项目精选</a>
+        <a href="index.html#writing">文稿</a>
+        <a href="index.html#contact">联系</a>
+      </nav>
+    </div>
+  </header>
+  <section class="page-hero">
+    <div class="wrap">
+      <a class="back" href="index.html#work">返回项目精选</a>
+      <h1>波士顿：步行能否到达医疗点，和社会脆弱性有没有简单对应</h1>
+      <p>城市规划硕士论文 · 已投稿，尚未发表</p>
+    </div>
+  </section>
+  <article class="page-body">
+    <div class="meta-row">
+      <span class="pill">步行网络</span>
+      <span class="pill">可达性</span>
+      <span class="pill">公平</span>
+      <span class="pill">硕士论文</span>
+    </div>
+    <p>这项研究问的是：住在社会脆弱性更高的普查区，步行能到达的医疗相关点位是不是更少。研究区是波士顿市。社会脆弱性用美国疾控中心的 Social Vulnerability Index，按研究区内的三分位分成低、中、高三组。医疗点位把波士顿市医院图层和 MassGIS 社区卫生中心图层合并后，保留 59 条记录。其中有行政记录，也有同一地址上的分开记录，所以不能把 59 条都当成独立的临床站点。</p>
+    <p>步行网络来自 OpenStreetMap。可达性按路网最短路径计算，阈值是 500 米、1000 米和 1500 米。需求一侧看每个居住建筑点能走到几条记录；供给一侧看每条记录在固定步行距离内覆盖多少人口权重。不平等用人口加权基尼系数和 Theil-T 指数，并把 Theil-T 拆成组内和组间两部分。</p>
+    <figure>
+      <img src="images/boston_svi.png" alt="波士顿社会脆弱性分组">
+      <figcaption>波士顿普查区按社会脆弱性分成低、中、高三组。高脆弱性区域更多落在城市东侧和南侧。</figcaption>
+    </figure>
+    <figure>
+      <img src="images/boston_facilities.png" alt="波士顿医疗点位分布">
+      <figcaption>论文使用的医疗相关点位。点位在中心城区更密，边缘和大型绿地附近更稀。</figcaption>
+    </figure>
+    <h2>高脆弱性地区并没有稳定地更难走到</h2>
+    <p>结果和原先的假设不一致。在 1000 米和 1500 米，高脆弱性组能走到的记录数，均值和中位数都不低于低脆弱性组，有的阈值上还更高。中脆弱性组在多个阈值上反而更低。论文把一种可能的解释写得很具体：波士顿不少高脆弱性社区靠近市中心或高密度地区，那里医疗点更密、街道也更连，所以社会脆弱性高，并不等于空间可达性低。</p>
+    <figure>
+      <img src="images/boston_reach.png" alt="不同步行距离下的医疗可达覆盖和分组分布">
+      <figcaption>上排是 500 米、1000 米、1500 米内能否走到至少一条记录。下排是三组在各阈值上的可达数量分布。同一组内部差别很大。</figcaption>
+    </figure>
+    <table class="facts">
+      <tr><th>1500 米</th><th>低脆弱性</th><th>中脆弱性</th><th>高脆弱性</th></tr>
+      <tr><td>人口加权平均可达记录数</td><td>2.760</td><td>2.854</td><td>3.202</td></tr>
+      <tr><td>走不到任何一条记录的人口权重</td><td>30.42%</td><td>19.34%</td><td>12.05%</td></tr>
+      <tr><td>人口加权基尼系数</td><td>0.573</td><td>0.520</td><td>0.443</td></tr>
+    </table>
+    <p>1500 米时，高脆弱性组的平均可达记录数最高，走不到任何记录的人口权重最低。论文写明：这只说明这一指标上高脆弱性组不是最低，不能据此说该组的医疗服务最公平。基尼系数也是同一组内部的离散程度，不是医疗公平本身。</p>
+    <p>Theil-T 分解显示，不平等几乎都在组内。500 米时总指数 1.57，组内 1.566，组间 0.004。1000 米和 1500 米也是同一格局。社会脆弱性分组本身，解释不了步行可达数量的差别。</p>
+    <h2>点位覆盖差，更多和位置有关</h2>
+    <p>1000 米内，59 条记录的潜在人口覆盖从 1,121 人到 30,534 人。覆盖高的记录多在密度高、路口密的地方；覆盖低的记录多在大型公园旁边、较稀的地区和市界附近。覆盖按阈值内的人口权重相加，所以密度会直接进入这个指标。论文没有把密度、街道形态和市界各自的贡献拆开。</p>
+    <p>五个点位的细看也停在模型描述上。Shattuck 医院和 Hebrew Rehabilitation Center 旁边是大片绿地，模型路网里穿过绿地的步行路径很少，但这不能证明公园不能走，也可能是 OpenStreetMap 缺了路径。West Roxbury 的退伍军人医疗点，等时线有一半落到波士顿市界外，低覆盖有一部分来自研究范围切掉了界外人口。</p>
+    <p class="note">数字来自城市规划硕士论文修订稿。这项研究测量的是步行能到达的记录数，不是居民是否获得了医疗服务。稿件已投 Urban Science，尚未发表。</p>
+  </article>
+  <script src="site.js"></script>
+</body>
+</html>

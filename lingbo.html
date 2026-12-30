@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>lingbo · Yi Tai</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="logo" href="index.html">YI TAI</a>
+      <button class="menu-btn" type="button">菜单</button>
+      <nav class="nav-panel">
+        <a href="index.html#about">简介</a>
+        <a href="index.html#work">项目精选</a>
+        <a href="index.html#writing">文稿</a>
+        <a href="index.html#contact">联系</a>
+      </nav>
+    </div>
+  </header>
+  <section class="page-hero">
+    <div class="wrap">
+      <a class="back" href="index.html#work">返回项目精选</a>
+      <h1>lingbo：路网分配与情景比较工具</h1>
+      <p>软件 · 本地版本 0.3.0</p>
+    </div>
+  </section>
+  <article class="page-body">
+    <div class="meta-row">
+      <span class="pill">Python 包</span>
+      <span class="pill">路网</span>
+      <span class="pill">方案比较</span>
+    </div>
+    <p>lingbo 是我写的 Python 包，用来在路网上做重力分布、随机用户均衡、容量受限时的溢出再分配、动态流量和简单的设施选择。它适合在笔记本电脑上比较多个方案。一次运行大约十几到几十分钟，取决于路网和起讫点规模。</p>
+    <p>亚特兰大、济南和日本桥的计算都调用这个包。亚特兰大主结果一次完整分配可以和区域活动模型对照；日本桥则把步行能力和避难所容量写进同一套路网计算。</p>
+    <figure>
+      <img src="images/atlanta_area.png" alt="亚特兰大路网">
+      <figcaption>lingbo 在亚特兰大 I-285 以内路网上的研究区。这是工具的一个应用，不是软件界面截图。</figcaption>
+    </figure>
+    <h2>它解决什么问题</h2>
+    <p>规划现场常常先要一个能跑起来的比较工具：同一张路网，换需求、换封闭、换设施，看流量和负荷怎么变。lingbo 把这些步骤收在一组公开函数里，方便重复计算，也方便把参数不确定的情形并排比较。</p>
+    <h2>使用时要分开的两件事</h2>
+    <p>重力分布函数里的停止阈值，和路径选择函数里的灵敏度，不是同一个参数。固定起讫点时，路径选择灵敏度按惯例取与行为参数相同的值。软件目前保存在本地，没有作为公开产品发布。</p>
+  </article>
+  <script src="site.js"></script>
+</body>
+</html>
